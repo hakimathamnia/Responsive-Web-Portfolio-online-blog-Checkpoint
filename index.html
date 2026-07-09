@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakim Athamnia | ERP Consultant & ICT Manager Portfolio & Blog</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        darkBg: '#0b1329',
+                        darkCard: '#1c2541',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 relative">
+
+    <!-- 1. ARRIÈRE-PLAN GLOBAL FIGÉ (Effet parallaxe sur l'image technologique) -->
+    <div class="fixed inset-0 -z-30 bg-cover bg-center bg-no-repeat bg-fixed transition-all duration-500" style="background-image: url('https://images.unsplash.com/photo-1510519138101-570d1dca3d66?auto=format&fit=crop&w=1920&q=80');"></div>
+    
+    <!-- 2. COUCHE DE DÉGRADÉ ADAPTATIVE (Garantit le contraste du texte Clair/Sombre) -->
+    <div class="fixed inset-0 -z-20 bg-gradient-to-b from-slate-50/96 via-slate-100/98 to-slate-200/96 dark:from-slate-900/95 dark:via-darkBg/97 dark:to-slate-950/95 transition-all duration-500"></div>
+
+    <!-- 3. CANVAS DE RÉSEAU INTERACTIF GLOBAL (Flotte sur toute la hauteur derrière le contenu) -->
+    <canvas id="global-network-canvas" class="fixed inset-0 w-full h-full -z-10 opacity-30 dark:opacity-45 pointer-events-none"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-darkBg/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand / Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-emerald-600 flex items-center justify-center text-white font-bold shadow-lg shadow-brand-500/20">
+                        HA
+                    </div>
+                    <div>
+                        <span id="header-main-title" class="font-bold text-lg tracking-tight block text-slate-900 dark:text-white">Hakim Athamnia</span>
+                        <span id="header-sub-title" class="text-xs text-brand-600 dark:text-brand-500 font-semibold uppercase tracking-wider block -mt-1">ERP & IT Expert</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Hub - Switch between Portfolio & Blog and section anchors -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-4">
+                    <!-- Tab Controls -->
+                    <button onclick="switchTab('portfolio')" id="tab-btn-portfolio" class="px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 bg-brand-500 text-white shadow-md shadow-brand-500/10">
+                        <i class="fa-solid fa-user-tie mr-1.5"></i> Mon Portfolio
+                    </button>
+                    <button onclick="switchTab('blog')" id="tab-btn-blog" class="px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-square-rss mr-1.5"></i> Mon Blog SI
+                    </button>
+                    
+                    <span class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-2"></span>
+
+                    <!-- Quick Anchors (dynamic display based on tab) -->
+                    <div id="dynamic-anchors" class="flex items-center gap-1">
+                        <!-- Portfolio anchors default -->
+                        <a href="#hero" class="portfolio-anchor px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Accueil</a>
+                        <a href="#skills" class="portfolio-anchor px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Compétences</a>
+                        <a href="#experience" class="portfolio-anchor px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Parcours</a>
+                        <a href="#projects" class="portfolio-anchor px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Réalisations</a>
+                        <a href="#contact" class="portfolio-anchor px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Contact</a>
+
+                        <!-- Blog anchors (hidden initially) -->
+                        <a href="#blog-featured" class="blog-anchor hidden px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">À la Une</a>
+                        <a href="#blog-categories" class="blog-anchor hidden px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Catégories</a>
+                        <a href="#blog-recent" class="blog-anchor hidden px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-500 dark:hover:text-brand-500 transition-colors">Récents</a>
+                    </div>
+                </nav>
+
+                <!-- Actions: Theme Toggle + Mobil Menu Button -->
+                <div class="flex items-center gap-3">
+                    <!-- Light / Dark Mode toggle -->
+                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 flex items-center justify-center hover:ring-2 hover:ring-brand-500 transition-all">
+                        <i id="theme-icon" class="fa-solid fa-sun text-lg text-amber-500"></i>
+                    </button>
+
+                    <!-- Mobile Navigation Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkBg py-4 px-4 space-y-3 shadow-xl">
+            <div class="grid grid-cols-2 gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <button onclick="switchTab('portfolio'); toggleMobileMenu()" class="px-4 py-2 rounded-lg font-semibold text-center text-sm bg-brand-500 text-white shadow-md">
+                    Portfolio
+                </button>
+                <button onclick="switchTab('blog'); toggleMobileMenu()" class="px-4 py-2 rounded-lg font-semibold text-center text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                    Blog ERP
+                </button>
+            </div>
+            <div class="flex flex-col gap-2">
+                <!-- Dynamic Portfolio Mobile Links -->
+                <a href="#hero" class="mobile-portfolio-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Accueil</a>
+                <a href="#skills" class="mobile-portfolio-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Compétences</a>
+                <a href="#experience" class="mobile-portfolio-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Parcours</a>
+                <a href="#projects" class="mobile-portfolio-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Réalisations</a>
+                <a href="#contact" class="mobile-portfolio-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Contact</a>
+
+                <!-- Dynamic Blog Mobile Links -->
+                <a href="#blog-featured" class="mobile-blog-link hidden block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">À la Une</a>
+                <a href="#blog-categories" class="mobile-blog-link hidden block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Catégories</a>
+                <a href="#blog-recent" class="mobile-blog-link hidden block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Récents</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Alert Toast Container (No Alert Policy) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MAIN GRID CONTAINER -->
+    <main class="flex-grow z-10">
+        
+        <!-- SECTION TAB: PORTFOLIO -->
+        <section id="tab-portfolio" class="transition-opacity duration-300">
+            
+            <!-- Hero Section (Rendu transparent pour voir le fond figé et le canvas) -->
+            <div id="hero" class="relative overflow-hidden min-h-[550px] lg:min-h-[650px] flex items-center text-white py-20 lg:py-32 bg-transparent">
+                <!-- Flous esthétiques discrets de premier plan -->
+                <div class="absolute top-1/4 left-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:items-end">
+                        <!-- Hero Info -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                                <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                                Disponible pour nouveaux challenges ERP & IT
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                                Hakim Athamnia
+                                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-400 mt-2">
+                                    Directeur SI & Consultant Expert ERP
+                                </span>
+                            </h1>
+                            <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                                Consultant technico-fonctionnel pragmatique et hautement adaptable, spécialisé dans l'intégration globale de systèmes ERP (Microsoft Business Central 365, Oracle EBS, Odoo) et la direction informatique opérationnelle.
+                            </p>
+                            
+                            <!-- CTA Buttons (Moved above stats for perfect baseline alignment) -->
+                            <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
+                                <a href="#contact" class="px-8 py-4 rounded-xl font-bold text-white bg-gradient-to-r from-brand-500 to-emerald-600 hover:from-brand-600 hover:to-emerald-700 shadow-lg shadow-brand-500/25 transform hover:-translate-y-0.5 transition-all text-center">
+                                    <i class="fa-solid fa-paper-plane mr-2"></i> Me contacter
+                                </a>
+                                <a href="#projects" class="px-8 py-4 rounded-xl font-bold bg-slate-850/80 border border-slate-700 hover:bg-slate-800 text-white hover:border-slate-600 transition-all text-center">
+                                    <i class="fa-solid fa-laptop-code mr-2"></i> Voir les projets
+                                </a>
+                            </div>
+
+                            <!-- Stat Badges for Hero (Positioned at the absolute bottom of the left column) -->
+                            <div class="grid grid-cols-3 gap-4 w-full max-w-2xl mx-auto lg:mx-0 pt-4">
+                                <div class="bg-slate-850/70 backdrop-blur border border-slate-700/50 p-4 rounded-xl text-center shadow-lg flex flex-col justify-between h-[105px]">
+                                    <span class="block text-2xl font-bold text-brand-400">15+ Ans</span>
+                                    <span class="text-xs text-slate-400 mt-1">D'expérience IT</span>
+                                </div>
+                                <div class="bg-slate-850/70 backdrop-blur border border-slate-700/50 p-4 rounded-xl text-center shadow-lg flex flex-col justify-between h-[105px]">
+                                    <span class="block text-2xl font-bold text-brand-400">6+ Pays</span>
+                                    <span class="text-xs text-slate-400 mt-1">Déploiements WMS</span>
+                                </div>
+                                <div class="bg-slate-850/70 backdrop-blur border border-slate-700/50 p-4 rounded-xl text-center shadow-lg flex flex-col justify-between h-[105px]">
+                                    <span class="block text-2xl font-bold text-brand-400">+4 ERP</span>
+                                    <span class="text-xs text-slate-400 mt-1">Systèmes Maîtrisés</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Interactive Card (Dynamic CV summary) -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700 p-6 sm:p-8 rounded-2xl shadow-2xl relative overflow-hidden group">
+                                <div class="absolute -right-10 -top-10 w-40 h-40 bg-brand-500/10 rounded-full blur-2xl group-hover:bg-brand-500/20 transition-all duration-500"></div>
+                                <div class="flex items-center gap-4 border-b border-slate-700 pb-5">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-500 to-emerald-500 flex items-center justify-center text-3xl font-bold shadow-lg text-white">
+                                        <i class="fa-solid fa-user-tie"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-xl text-white">Hakim Athamnia</h3>
+                                        <p class="text-sm text-brand-400 font-medium">Consultant ERP & Directeur SI</p>
+                                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Alger, Algérie / International</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-4 pt-5">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center text-brand-400 shrink-0">
+                                            <i class="fa-solid fa-building-columns"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Poste Actuel</p>
+                                            <p class="text-sm font-semibold text-white">ICT Manager / ERP Functional Lead</p>
+                                            <p class="text-xs text-slate-400">Promasidor Group (Alger, Blida)</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
+                                            <i class="fa-solid fa-cubes"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Expertises Clés</p>
+                                            <p class="text-sm text-slate-200">MS Business Central, Oracle EBS, Odoo, Oracle DBA, Administration Linux, Cybersécurité PAM/DLP.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center text-amber-400 shrink-0">
+                                            <i class="fa-solid fa-award"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-400 uppercase font-semibold tracking-wider">Certifications</p>
+                                            <p class="text-xs text-slate-300">Oracle Database Certified Professional (OCP), Cloud OCI Architect, ITIL-V4, Scrum Master.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section (Transparent + Glassmorphic elements) -->
+            <div id="skills" class="py-20 bg-transparent transition-colors duration-300">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-brand-500 dark:text-brand-400 font-bold text-sm uppercase tracking-widest block mb-2">Savoir-Faire & Maîtrise</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Expertises Fonctionnelles & Techniques</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-4 text-base">
+                            Une synergie rare entre vision stratégique d'entreprise (finance, supply-chain, logistique) et maîtrise de l'ingénierie des bases de données.
+                        </p>
+                    </div>
+
+                    <!-- Skills Categorized Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Skill Box 1: ERP & Solutions Fonctionnelles -->
+                        <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-cubes-stacked"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Systèmes ERP & Conseil Fonctionnel</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">MS Dynamics & BC 365 Cloud</span>
+                                        <span class="text-brand-600 dark:text-brand-400">95%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-500 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">Oracle EBS (Financials, DBA Apps)</span>
+                                        <span class="text-brand-600 dark:text-brand-400">90%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-500 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">Odoo Integration (Tech/Func)</span>
+                                        <span class="text-brand-600 dark:text-brand-400">85%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-500 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Box 2: Databases & Administration -->
+                        <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Bases de Données & Infra</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">Oracle Database (10g to 19c)</span>
+                                        <span class="text-indigo-600 dark:text-indigo-400">95%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-indigo-500 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">SQL Server & RMAN Administration</span>
+                                        <span class="text-indigo-600 dark:text-indigo-400">90%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-indigo-500 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">Linux System (RHEL, Ubuntu, CentOS)</span>
+                                        <span class="text-indigo-600 dark:text-indigo-400">85%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-indigo-500 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skill Box 3: Stratégie, Sécurité & Management -->
+                        <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl font-bold mb-6">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">IT Strategy & Cybersecurity</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">IT Governance & PMO Strategy</span>
+                                        <span class="text-emerald-600 dark:text-emerald-400">90%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-emerald-500 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">PAM & DLP Cybersecurity (Privileged Access)</span>
+                                        <span class="text-emerald-600 dark:text-emerald-400">85%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-emerald-500 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-700 dark:text-slate-300">GL Consolidation & Supply Chain Finance</span>
+                                        <span class="text-emerald-600 dark:text-emerald-400">95%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-750 rounded-full overflow-hidden">
+                                        <div class="h-full bg-emerald-500 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Timeline Section (Glassmorphic cards over fixed backdrop) -->
+            <div id="experience" class="py-20 bg-transparent transition-colors duration-300">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-brand-500 dark:text-brand-400 font-bold text-sm uppercase tracking-widest block mb-2">Parcours Professionnel</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Expériences de Direction & d'Intégration</h2>
+                    </div>
+
+                    <!-- Vertical Timeline -->
+                    <div class="relative border-l border-slate-300 dark:border-slate-700 ml-4 md:ml-32 space-y-12">
+                        
+                        <!-- Timeline Item 1 -->
+                        <div class="relative">
+                            <!-- Left date badge for large screens -->
+                            <div class="hidden md:block absolute -left-40 top-1 text-right w-32 font-bold text-slate-600 dark:text-slate-400 text-sm">
+                                Depuis 10/2022
+                            </div>
+                            <!-- Timeline dot -->
+                            <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-brand-500 border-4 border-white dark:border-darkBg"></div>
+                            
+                            <div class="ml-8 bg-white/90 dark:bg-darkCard/95 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <span class="md:hidden inline-block px-2.5 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 text-xs font-bold mb-2">Depuis 10/2022</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">ICT Manager / ERP Functional Lead</h3>
+                                <p class="text-sm text-brand-500 dark:text-brand-400 font-semibold mb-3">PROMASIDOR Group • Blida, Algérie</p>
+                                <ul class="list-disc list-outside pl-4 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                                    <li>Pilotage de la stratégie informatique globale (Systèmes d'Information, Télécoms & Infrastructures).</li>
+                                    <li>Déploiement, migration et structuration des flux de données sur Microsoft Business Central 365.</li>
+                                    <li>Réussite du grand projet de mise à niveau globale BC de v18 à v23 wave 2.</li>
+                                    <li>Déploiement réussi du WMS (Warehouse Management System) connecté sur plus de 6 pays du groupe.</li>
+                                    <li>Intégration d'outils analytiques financiers avancés (marge brute, planification Supply Chain et consolidation financière GL).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="relative">
+                            <div class="hidden md:block absolute -left-40 top-1 text-right w-32 font-bold text-slate-600 dark:text-slate-400 text-sm">
+                                05/2022 - 10/2022
+                            </div>
+                            <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-emerald-500 border-4 border-white dark:border-darkBg"></div>
+                            
+                            <div class="ml-8 bg-white/90 dark:bg-darkCard/95 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <span class="md:hidden inline-block px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold mb-2">05/2022 - 10/2022</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">IT Manager</h3>
+                                <p class="text-sm text-emerald-500 dark:text-emerald-400 font-semibold mb-3">CHOCODADA GROUP / AGRO-MONDE • Alger, Algérie</p>
+                                <ul class="list-disc list-outside pl-4 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                                    <li>Développement de la feuille de route stratégique SI et du plan directeur de transformation numérique de l'industrie.</li>
+                                    <li>Déploiement complet des modules clés Microsoft Dynamics ERP : Finance, Comptabilité, Gestion de production industrielle, Ventes et chaîne logistique globale.</li>
+                                    <li>Gestion opérationnelle du parc informatique et de la sécurité télécom de l'ensemble des sites.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 3 -->
+                        <div class="relative">
+                            <div class="hidden md:block absolute -left-40 top-1 text-right w-32 font-bold text-slate-600 dark:text-slate-400 text-sm">
+                                07/2021 - 02/2022
+                            </div>
+                            <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-slate-500 border-4 border-white dark:border-darkBg"></div>
+                            
+                            <div class="ml-8 bg-white/90 dark:bg-darkCard/95 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <span class="md:hidden inline-block px-2.5 py-1 rounded bg-slate-200 dark:bg-slate-850 text-slate-700 dark:text-slate-300 text-xs font-bold mb-2">07/2021 - 02/2022</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Chef de Département SI / IT Manager</h3>
+                                <p class="text-sm text-indigo-500 dark:text-indigo-400 font-semibold mb-3">Arab Leasing Corporation • Alger, Algérie</p>
+                                <ul class="list-disc list-outside pl-4 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                                    <li>Directeur des choix d'investissements matériels et logiciels du SI d'établissement de leasing financier.</li>
+                                    <li>Conception technique et déploiement du système PAM (Privileged Access Management) pour le contrôle renforcé des connexions serveurs.</li>
+                                    <li>Déploiement et orchestration d'outils de sécurité des données DLP (Data Loss Prevention) contre la fuite d'informations.</li>
+                                    <li>Support technique et administration avancée de niveau 1 & 2 sur l'ERP Sopra-Cassiopae couplé à Oracle DB, ainsi que SAP Business One et MS Navision.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 4 -->
+                        <div class="relative">
+                            <div class="hidden md:block absolute -left-40 top-1 text-right w-32 font-bold text-slate-600 dark:text-slate-400 text-sm">
+                                11/2018 - 12/2019
+                            </div>
+                            <div class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-amber-500 border-4 border-white dark:border-darkBg"></div>
+                            
+                            <div class="ml-8 bg-white/90 dark:bg-darkCard/95 backdrop-blur p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <span class="md:hidden inline-block px-2.5 py-1 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 text-xs font-bold mb-2">11/2018 - 12/2019</span>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Consultant Oracle EBS & Database Administrator</h3>
+                                <p class="text-sm text-amber-500 dark:text-amber-400 font-semibold mb-3">Altex-Corp • Algérie (Pétrole & Gaz)</p>
+                                <ul class="list-disc list-outside pl-4 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                                    <li>Support technique et fonctionnel Oracle Financials pour des clients d'envergure (Groupement OURHOUD/ENI, GSS-SINOPEC, HYPROC).</li>
+                                    <li>Planification de la haute disponibilité de bases de production Oracle Database : bascule de structures Load Balancing & RAC vers Dataguard de secours.</li>
+                                    <li>Mise à niveau majeure des moteurs de données Oracle DB de version 11.1.0.7 vers 11.2.0.4.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Cards Section -->
+            <div id="projects" class="py-20 bg-transparent transition-colors duration-300">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-brand-500 dark:text-brand-400 font-bold text-sm uppercase tracking-widest block mb-2">Portfolio</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Projets Réalisés Récent d'Envergure</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-4 text-base">
+                            Découvrez quelques-uns de mes grands travaux de restructuration, d'intégration système et de migration informatique menés avec succès.
+                        </p>
+                    </div>
+
+                    <!-- Projects Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Project 1 -->
+                        <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur rounded-2xl overflow-hidden border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+                            <div class="relative h-48 overflow-hidden bg-slate-950">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="ERP Business Central Upgrade" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/1c2541/22c55e?text=BC+Upgrade'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                                <span class="absolute top-4 right-4 bg-brand-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase tracking-wider">MS Business Central</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">BC Upgrade v18 vers v23</h3>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm mt-2 line-clamp-3">
+                                    Mise à jour critique et majeure de Microsoft Business Central Cloud vers la version 23 wave 2 au sein de Promasidor Group sans interruption de service pour la comptabilité et la supply chain.
+                                </p>
+                                <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
+                                    <span class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-calendar mr-1.5"></i>2023</span>
+                                    <button onclick="openProjectModal(1)" class="text-brand-600 dark:text-brand-400 font-bold text-sm hover:underline flex items-center gap-1">
+                                        Détails <i class="fa-solid fa-arrow-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur rounded-2xl overflow-hidden border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+                            <div class="relative h-48 overflow-hidden bg-slate-950">
+                                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80" alt="Warehouse Management System" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/1c2541/22c55e?text=WMS+Integration'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                                <span class="absolute top-4 right-4 bg-blue-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase tracking-wider">Supply Chain / WMS</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">WMS Multi-Pays</h3>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm mt-2 line-clamp-3">
+                                    Pilotage et déploiement du module Warehouse Management System sur l'ERP pour plus de 6 pays africains, optimisant la gestion des stocks de production et les flux d'approvisionnement du groupe.
+                                </p>
+                                <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
+                                    <span class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-calendar mr-1.5"></i>2022-2024</span>
+                                    <button onclick="openProjectModal(2)" class="text-brand-600 dark:text-brand-400 font-bold text-sm hover:underline flex items-center gap-1">
+                                        Détails <i class="fa-solid fa-arrow-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur rounded-2xl overflow-hidden border border-slate-200/60 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+                            <div class="relative h-48 overflow-hidden bg-slate-950">
+                                <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=600&q=80" alt="PAM & DLP Security" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/1c2541/22c55e?text=PAM+DLP+Security'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                                <span class="absolute top-4 right-4 bg-indigo-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase tracking-wider">Sécurité / IS</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">Déploiement Sécurité PAM & DLP</h3>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm mt-2 line-clamp-3">
+                                    Conception et implémentation réussie de systèmes de sécurité d'envergure bancaire : Data Loss Prevention (DLP) et Privileged Access Management (PAM) au sein d'Arab Leasing Corporation.
+                                </p>
+                                <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
+                                    <span class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-calendar mr-1.5"></i>2021-2022</span>
+                                    <button onclick="openProjectModal(3)" class="text-brand-600 dark:text-brand-400 font-bold text-sm hover:underline flex items-center gap-1">
+                                        Détails <i class="fa-solid fa-arrow-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Modal Overlay (Hidden initially) -->
+            <div id="project-modal" class="fixed inset-0 z-50 overflow-y-auto hidden flex items-center justify-center p-4">
+                <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity" onclick="closeProjectModal()"></div>
+                <div class="relative bg-white dark:bg-darkCard rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 transform scale-95 transition-transform duration-300">
+                    <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-100 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div id="modal-content" class="space-y-4">
+                        <!-- Dynamic Info injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form Section -->
+            <div id="contact" class="py-20 bg-transparent transition-colors duration-300">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        
+                        <!-- Contact Infos -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <span class="text-brand-500 dark:text-brand-400 font-bold text-sm uppercase tracking-widest block">Coordonnées</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Créons de la valeur ensemble</h2>
+                            <p class="text-slate-600 dark:text-slate-400 text-base">
+                                Vous planifiez d'intégrer un ERP, de migrer vos bases de données stratégiques, ou vous recherchez un Directeur des Systèmes d'Information à temps plein ou en consultance ? N'hésitez pas à me joindre directement.
+                            </p>
+                            
+                            <div class="space-y-4 pt-4">
+                                <div class="flex items-center gap-4 bg-white/80 dark:bg-darkCard/80 backdrop-blur p-4 rounded-xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-500/10 text-brand-500 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-semibold uppercase">Téléphone / WhatsApp</p>
+                                        <p class="text-sm font-bold text-slate-800 dark:text-white">(+213) 561 613 867</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 bg-white/80 dark:bg-darkCard/80 backdrop-blur p-4 rounded-xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-semibold uppercase">Adresse Email</p>
+                                        <p class="text-sm font-bold text-slate-800 dark:text-white">hakimathamnia@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 bg-white/80 dark:bg-darkCard/80 backdrop-blur p-4 rounded-xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400 font-semibold uppercase">Localisation principale</p>
+                                        <p class="text-sm font-bold text-slate-800 dark:text-white">Alger, Algérie</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Form -->
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white/90 dark:bg-darkCard/90 backdrop-blur p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Votre Nom Complet</label>
+                                        <input type="text" id="name" required class="w-full bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Hakim Athamnia">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Adresse Email</label>
+                                        <input type="email" id="email" required class="w-full bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="name@company.com">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="subject" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Sujet de la demande</label>
+                                    <select id="subject" class="w-full bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="Integration ERP">Intégration / Projet ERP (Microsoft Business Central, Odoo)</option>
+                                        <option value="DBA Oracle">Prestation DBA Oracle / SQL Server / Migration Cloud</option>
+                                        <option value="Recrutement / DSI">Opportunité de recrutement (DSI / ICT Manager)</option>
+                                        <option value="Autre">Autre projet informatique</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">Message détaillé</label>
+                                    <textarea id="message" rows="5" required class="w-full bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="Décrivez votre projet ou votre besoin opérationnel informatique..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-4 rounded-xl font-bold text-white bg-gradient-to-r from-brand-500 to-emerald-600 hover:from-brand-600 hover:to-emerald-700 shadow-lg shadow-brand-500/20 hover:shadow-brand-500/35 transform hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Envoyer le message
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION TAB: ONLINE BLOG -->
+        <section id="tab-blog" class="hidden transition-opacity duration-300 py-12">
+            
+            <!-- Blog Intro Hero -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+                <div class="relative text-white rounded-3xl p-8 sm:p-12 overflow-hidden shadow-2xl border border-indigo-500/20 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-md">
+                    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <div class="relative z-10 max-w-3xl space-y-4">
+                        <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                            <i class="fa-solid fa-square-rss"></i> Partage d'Expérience SI
+                        </span>
+                        <h2 class="text-base sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight whitespace-nowrap">Le Blog de l'Intégrateur ERP & DBA</h2>
+                        <p class="text-slate-300 text-base sm:text-lg">
+                            Bienvenue sur mon espace de partage technique. Retrouvez ici des retours d'expériences pratiques, des guides de migration de base de données, et l'actualité de l'écosystème Business Central Cloud et de la gouvernance des systèmes d'information.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Articles -->
+            <div id="blog-featured" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-star text-amber-500"></i> Articles à la Une
+                    </h3>
+                </div>
+
+                <!-- 3 Columns Featured Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Article 1 -->
+                    <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 bg-slate-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Dynamics Upgrade" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 bg-brand-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase">ERP Cloud</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="text-xs font-semibold text-slate-400 flex items-center gap-2">
+                                    <span>Par Hakim Athamnia</span>
+                                    <span>•</span>
+                                    <span>8 min de lecture</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(1)">
+                                    Pourquoi et comment mettre à jour Microsoft Business Central de v18 vers v23 ?
+                                </h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
+                                    Découvrez mon retour d'expérience complet chez Promasidor sur l'évaluation des impacts de migration de données, les tests de non-régression et le déploiement global de la Wave 2 d'octobre.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="openBlogArticle(1)" class="w-full py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm text-brand-600 dark:text-brand-400 transition-colors">
+                                Lire l'article complet
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Article 2 -->
+                    <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 bg-slate-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="Oracle Database Migration" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 bg-indigo-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase">Database</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="text-xs font-semibold text-slate-400 flex items-center gap-2">
+                                    <span>Par Hakim Athamnia</span>
+                                    <span>•</span>
+                                    <span>10 min de lecture</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(2)">
+                                    Guide Pratique : Migration d'Oracle Database 11g vers 12c & 19c sans interruption
+                                </h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
+                                    Une analyse détaillée des procédures d'optimisation PL/SQL, des sauvegardes robustes RMAN, et de l'architecture Dataguard de haute disponibilité pour réussir vos migrations.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="openBlogArticle(2)" class="w-full py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm text-indigo-500 dark:text-indigo-400 transition-colors">
+                                Lire l'article complet
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Article 3 -->
+                    <div class="bg-white/80 dark:bg-darkCard/80 backdrop-blur rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-48 bg-slate-950 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Cybersecurity PAM" class="w-full h-full object-cover">
+                                <span class="absolute top-4 left-4 bg-emerald-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase">Sécurité SI</span>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="text-xs font-semibold text-slate-400 flex items-center gap-2">
+                                    <span>Par Hakim Athamnia</span>
+                                    <span>•</span>
+                                    <span>6 min de lecture</span>
+                                </div>
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(3)">
+                                    Sécuriser l'accès ERP : Déploiement des stratégies PAM et DLP en milieu critique
+                                </h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3">
+                                    Comment protéger vos bases de données sensibles contre la perte accidentelle de données d'entreprise et contrôler l'accès des administrateurs privilégiés.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="openBlogArticle(3)" class="w-full py-2.5 rounded-lg border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm text-emerald-500 dark:text-emerald-400 transition-colors">
+                                Lire l'article complet
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Blog Category Section -->
+            <div id="blog-categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Explorer par thématiques</h3>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="filterBlogCategory('all')" id="cat-btn-all" class="px-5 py-3 rounded-xl font-semibold text-sm bg-brand-500 text-white shadow-md transition-all">Toutes les thématiques</button>
+                    <button onclick="filterBlogCategory('ERP')" id="cat-btn-ERP" class="px-5 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-darkCard/80 backdrop-blur border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">Intégration ERP</button>
+                    <button onclick="filterBlogCategory('Database')" id="cat-btn-Database" class="px-5 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-darkCard/80 backdrop-blur border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">Administration Oracle/SQL</button>
+                    <button onclick="filterBlogCategory('Security')" id="cat-btn-Security" class="px-5 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-darkCard/80 backdrop-blur border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">Cybersécurité & PAM</button>
+                    <button onclick="filterBlogCategory('Management')" id="cat-btn-Management" class="px-5 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-darkCard/80 backdrop-blur border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all">Gouvernance & DSI</button>
+                </div>
+            </div>
+
+            <!-- Recent Blog Articles Section -->
+            <div id="blog-recent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left: Recent List -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Articles Récents</h3>
+                        
+                        <!-- List Container -->
+                        <div id="recent-articles-container" class="space-y-6">
+                            <!-- Article 1 -->
+                            <div class="bg-white/85 dark:bg-darkCard/85 backdrop-blur p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-6 hover:shadow-md transition-all category-card" data-category="ERP">
+                                <div class="w-full sm:w-48 h-32 bg-slate-950 rounded-xl overflow-hidden shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" alt="WMS Integration" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400">Intégration ERP</span>
+                                    <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(4)">Mise en place réussie d'un WMS intégré sur Business Central</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium"><i class="fa-solid fa-calendar mr-1"></i> Publié le 18 Mars 2026</p>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">L'architecture globale et l'intégration de douchettes mobiles connectées aux bases de stockage en temps réel pour optimiser vos chaînes logistiques.</p>
+                                </div>
+                            </div>
+
+                            <!-- Article 2 -->
+                            <div class="bg-white/85 dark:bg-darkCard/85 backdrop-blur p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-6 hover:shadow-md transition-all category-card" data-category="Database">
+                                <div class="w-full sm:w-48 h-32 bg-slate-950 rounded-xl overflow-hidden shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80" alt="Data Guard" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400">Administration Oracle/SQL</span>
+                                    <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(5)">Optimisation d'Oracle RAC & Haute Disponibilité avec Dataguard</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium"><i class="fa-solid fa-calendar mr-1"></i> Publié le 12 Février 2026</p>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">Comment structurer les sauvegardes automatiques via RMAN en maintenant la synchronisation en direct des nœuds d'application de données.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Article 3 (NEW Cybersecurity Article) -->
+                            <div class="bg-white/85 dark:bg-darkCard/85 backdrop-blur p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-6 hover:shadow-md transition-all category-card" data-category="Security">
+                                <div class="w-full sm:w-48 h-32 bg-slate-950 rounded-xl overflow-hidden shrink-0">
+                                    <img src="https://plus.unsplash.com/premium_photo-1674669009418-2643aa58b11b?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D" alt="Cybersecurity Security" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">Cybersécurité & PAM</span>
+                                    <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(7)">Audit de Sécurité ERP : Prévenir les failles internes et protéger la donnée</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium"><i class="fa-solid fa-calendar mr-1"></i> Publié le 05 Avril 2026</p>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">L'intégration d'outils de Data Loss Prevention (DLP) et les meilleures pratiques pour restreindre les privilèges et contrer les menaces internes sur vos bases de données.</p>
+                                </div>
+                            </div>
+
+                            <!-- Article 4 -->
+                            <div class="bg-white/85 dark:bg-darkCard/85 backdrop-blur p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-6 hover:shadow-md transition-all category-card" data-category="Management">
+                                <div class="w-full sm:w-48 h-32 bg-slate-950 rounded-xl overflow-hidden shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="IT Governance" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">Gouvernance & DSI</span>
+                                    <h4 class="text-lg font-bold text-slate-900 dark:text-white hover:text-brand-500 cursor-pointer transition-colors" onclick="openBlogArticle(6)">La Transformation Digitale industrielle : Approches & Stratégie</h4>
+                                    <p class="text-slate-500 dark:text-slate-400 text-xs font-medium"><i class="fa-solid fa-calendar mr-1"></i> Publié le 24 Janvier 2026</p>
+                                    <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">Gérer le changement auprès des utilisateurs et aligner les systèmes complexes (Finance, Supply Chain, Production) avec les objectifs business de la direction générale.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Blog Newsletter Subscription -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-gradient-to-tr from-brand-900/95 to-indigo-950/95 backdrop-blur text-white p-6 sm:p-8 rounded-2xl border border-brand-500/20 shadow-xl space-y-6 sticky top-28">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-paper-plane animate-bounce"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold">Abonnez-vous à la Newsletter</h4>
+                                <p class="text-sm text-slate-300">
+                                    Ne manquez aucun retour d'expérience ! Recevez directement par mail mes analyses mensuelles sur l'architecture ERP, les astuces d'administration de bases de données et les bonnes pratiques de gouvernance informatique.
+                                </p>
+                            </div>
+
+                            <form id="blog-newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="space-y-3 pt-2">
+                                <input type="email" id="newsletter-email" required class="w-full bg-slate-900/55 border border-brand-500/30 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" placeholder="votre.email@domain.com">
+                                <button type="submit" class="w-full py-3 rounded-xl font-bold bg-brand-500 hover:bg-brand-600 text-white shadow-md text-sm transition-all">
+                                    S'abonner gratuitement
+                                </button>
+                            </form>
+                            <p class="text-slate-400 text-xs text-center"><i class="fa-solid fa-lock mr-1"></i> Vos données restent strictement confidentielles.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Blog Reader Modal overlay -->
+            <div id="blog-modal" class="fixed inset-0 z-50 overflow-y-auto hidden flex items-center justify-center p-4">
+                <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-md transition-opacity" onclick="closeBlogModal()"></div>
+                <div class="relative bg-white dark:bg-darkCard rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 transform scale-95 transition-transform duration-300">
+                    <button onclick="closeBlogModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-100 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div id="blog-modal-content" class="space-y-6">
+                        <!-- Dynamic Info injected here -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Shared Brand Footer -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-12 sm:py-16 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-slate-800">
+                
+                <!-- Col 1: Bio -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-emerald-600 flex items-center justify-center text-white font-bold">
+                            HA
+                        </div>
+                        <span class="font-bold text-lg text-white">Hakim Athamnia</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm">
+                        Consultant technico-fonctionnel senior spécialisé dans l'implémentation de solutions ERP Cloud, le pilotage d'infrastructures d'informations complexes et l'administration avancée de bases de données.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/hakim-athamnia-9084a51" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 hover:text-brand-500 hover:bg-slate-700 flex items-center justify-center transition-all animate-none" title="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/213561613867" target="_blank" class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 hover:text-emerald-500 hover:bg-slate-700 flex items-center justify-center transition-all animate-none" title="WhatsApp Message">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </a>
+                        <!-- Email direct -->
+                        <a href="mailto:hakimathamnia@gmail.com" class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 hover:text-indigo-400 hover:bg-slate-700 flex items-center justify-center transition-all animate-none" title="Email Direct">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="font-bold text-sm text-white uppercase tracking-wider">Plan du site</h4>
+                    <div class="grid grid-cols-1 gap-2.5 text-sm text-slate-400">
+                        <a href="#hero" class="hover:text-brand-500 transition-colors">Accueil Portfolio</a>
+                        <a href="#skills" class="hover:text-brand-500 transition-colors">Compétences clés</a>
+                        <a href="#experience" class="hover:text-brand-500 transition-colors">Parcours professionnel</a>
+                        <a href="#projects" class="hover:text-brand-500 transition-colors">Réalisations & Projets</a>
+                        <a href="#contact" class="hover:text-brand-500 transition-colors">Formulaire de Contact</a>
+                    </div>
+                </div>
+
+                <!-- Col 3: Certifications Highlight -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="font-bold text-sm text-white uppercase tracking-wider">Certifications Officielles</h4>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-2.5 py-1.5 bg-slate-800 text-slate-300 rounded border border-slate-700">Oracle Database OCP</span>
+                        <span class="px-2.5 py-1.5 bg-slate-800 text-slate-300 rounded border border-slate-700">OCI Architect</span>
+                        <span class="px-2.5 py-1.5 bg-slate-800 text-slate-300 rounded border border-slate-700">ITIL-V4 Certified</span>
+                        <span class="px-2.5 py-1.5 bg-slate-800 text-slate-300 rounded border border-slate-700">Agile Scrum Master</span>
+                        <span class="px-2.5 py-1.5 bg-slate-800 text-slate-300 rounded border border-slate-700">TOEFL English</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 ATHAMNIA Hakim. Tous droits réservés. Réalisé avec Tailwind CSS.</p>
+                <div class="flex items-center gap-4">
+                    <span>Alger, Algérie</span>
+                    <span>•</span>
+                    <span class="cursor-pointer hover:underline" onclick="switchTab('blog')">Visiter le Blog</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App JavaScript Logic -->
+    <script>
+        // Safe Storage Helper to handle sandboxed/restricted iframe environments
+        const safeStorage = {
+            getItem(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (e) {
+                    console.warn("Storage access restricted. Falling back to default.");
+                    return null;
+                }
+            },
+            setItem(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (e) {
+                    console.warn("Storage write restricted. Action completed in memory only.");
+                }
+            }
+        };
+
+        // Tab Management Logic
+        let activeTab = 'portfolio';
+
+        function switchTab(tabId) {
+            activeTab = tabId;
+
+            // DOM elements
+            const portfolioSec = document.getElementById('tab-portfolio');
+            const blogSec = document.getElementById('tab-blog');
+            const btnPortfolio = document.getElementById('tab-btn-portfolio');
+            const btnBlog = document.getElementById('tab-btn-blog');
+
+            const headerMainTitle = document.getElementById('header-main-title');
+            const headerSubTitle = document.getElementById('header-sub-title');
+
+            const portfolioAnchors = document.querySelectorAll('.portfolio-anchor');
+            const blogAnchors = document.querySelectorAll('.blog-anchor');
+            const mobilePortfolioLinks = document.querySelectorAll('.mobile-portfolio-link');
+            const mobileBlogLinks = document.querySelectorAll('.mobile-blog-link');
+
+            if (tabId === 'portfolio') {
+                // Show sections
+                portfolioSec.classList.remove('hidden');
+                blogSec.classList.add('hidden');
+
+                // Update Header Brand
+                headerMainTitle.innerText = "Hakim Athamnia";
+                headerSubTitle.innerText = "ERP & IT Expert";
+
+                // Toggle tabs styling
+                btnPortfolio.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 bg-brand-500 text-white shadow-md shadow-brand-500/10";
+                btnBlog.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+
+                // Anchors Switch
+                portfolioAnchors.forEach(el => el.classList.remove('hidden'));
+                blogAnchors.forEach(el => el.classList.add('hidden'));
+
+                mobilePortfolioLinks.forEach(el => el.classList.remove('hidden'));
+                mobileBlogLinks.forEach(el => el.classList.add('hidden'));
+            } else {
+                // Show sections
+                portfolioSec.classList.add('hidden');
+                blogSec.classList.remove('hidden');
+
+                // Update Header Brand to adapt to Blog Context
+                headerMainTitle.innerText = "Le Blog SI & ERP";
+                headerSubTitle.innerText = "Par Hakim Athamnia";
+
+                // Toggle tabs styling
+                btnPortfolio.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+                btnBlog.className = "px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 bg-brand-500 text-white shadow-md shadow-brand-500/10";
+
+                // Anchors Switch
+                portfolioAnchors.forEach(el => el.classList.add('hidden'));
+                blogAnchors.forEach(el => el.classList.remove('hidden'));
+
+                mobilePortfolioLinks.forEach(el => el.classList.add('hidden'));
+                mobileBlogLinks.forEach(el => el.classList.remove('hidden'));
+            }
+        }
+
+        // Theme Switcher Logic (Light & Dark theme)
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.className = "fa-solid fa-moon text-lg text-indigo-600";
+                safeStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                themeIcon.className = "fa-solid fa-sun text-lg text-amber-500";
+                safeStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Mobile Menu Toggler
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-lg";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-lg";
+            }
+        }
+
+        // Custom Notification Toast System (No Alert/Confirm Policy)
+        function triggerToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            // Style elements based on types
+            let bgColor = 'bg-slate-900 border-emerald-500/30 text-white';
+            let iconCode = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+            if (type === 'error') {
+                bgColor = 'bg-red-950 border-red-500/30 text-red-200';
+                iconCode = '<i class="fa-solid fa-circle-exclamation text-red-500"></i>';
+            }
+
+            toast.className = `flex items-center gap-3 px-5 py-4 rounded-xl border ${bgColor} shadow-2xl transition-all duration-300 transform translate-y-4 opacity-0 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `
+                <div class="text-lg">${iconCode}</div>
+                <div class="text-sm font-semibold">${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            // Animate Out & Remove
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Form Submission Handles
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nameValue = document.getElementById('name').value;
+            const subjectValue = document.getElementById('subject').value;
+
+            triggerToast(`Merci ${nameValue} ! Votre demande concernant "${subjectValue}" a été simulée et validée avec succès.`);
+            document.getElementById('contact-form').reset();
+        }
+
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailValue = document.getElementById('newsletter-email').value;
+
+            triggerToast(`Inscription validée ! Bienvenue à la newsletter : ${emailValue}`);
+            document.getElementById('blog-newsletter-form').reset();
+        }
+
+        // Projects Database Mock for Modals
+        const projectsData = {
+            1: {
+                title: "Upgrade ERP Microsoft Business Central Cloud",
+                client: "PROMASIDOR Group",
+                year: "2023",
+                roles: "ERP Functional Lead / PMO",
+                description: "Projet stratégique de migration complète des bases de données de gestion de la version 18 vers la version 23 Wave 2. Ce passage a nécessité la refonte complète de multiples extensions spécifiques AL, l'alignement des fonctionnalités de supply chain de plus de 6 filiales du groupe, et la planification de formations clés auprès de 100+ utilisateurs répartis sur les sites industriels."
+            },
+            2: {
+                title: "Intégration du WMS (Warehouse Management System)",
+                client: "PROMASIDOR Group",
+                year: "2022 - 2024",
+                roles: "ICT Project Leader",
+                description: "Déploiement d'une solution de gestion des entrepôts intégrée en temps réel au cœur de Business Central 365. Le projet a compris le paramétrage des terminaux mobiles de scanning (douchettes), l'optimisation des règles de rangement de stocks industriels, et le pilotage du roll-out pour plus de 6 pays d'opération. Résultat : Réduction de 20% des erreurs d'inventaire physiques."
+            },
+            3: {
+                title: "Sécurité & Contrôle d'Accès PAM et DLP",
+                client: "Arab Leasing Corporation (ALC)",
+                year: "2021 - 2022",
+                roles: "Chef de Département SI / IT Security",
+                description: "Mise en conformité réglementaire bancaire des infrastructures d'information. Définition et mise en œuvre globale de solutions de DLP (Data Loss Prevention) pour filtrer les fuites de secrets commerciaux, couplées à une suite logicielle PAM (Privileged Access Management) pour enregistrer et auditer l'accès de l'ensemble des techniciens et DBA à la base centrale Sopra-Cassiopae."
+            }
+        };
+
+        function openProjectModal(id) {
+            const project = projectsData[id];
+            if (!project) return;
+
+            const modal = document.getElementById('project-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="inline-block px-3 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 text-xs font-bold mb-2">PROJET RÉALISÉ</div>
+                <h4 class="text-2xl font-bold text-slate-900 dark:text-white">${project.title}</h4>
+                <div class="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl text-xs text-slate-500">
+                    <div>
+                        <span class="block uppercase font-semibold text-slate-400">Entreprise / Client</span>
+                        <span class="font-bold text-slate-700 dark:text-slate-300 text-sm">${project.client}</span>
+                    </div>
+                    <div>
+                        <span class="block uppercase font-semibold text-slate-400">Rôle / Mission</span>
+                        <span class="font-bold text-slate-700 dark:text-slate-300 text-sm">${project.roles}</span>
+                    </div>
+                    <div>
+                        <span class="block uppercase font-semibold text-slate-400">Période du projet</span>
+                        <span class="font-bold text-slate-700 dark:text-slate-300 text-sm">${project.year}</span>
+                    </div>
+                    <div>
+                        <span class="block uppercase font-semibold text-slate-400">Statut actuel</span>
+                        <span class="font-bold text-green-500 text-sm">Déployé avec succès</span>
+                    </div>
+                </div>
+                <div class="space-y-3 mt-4 text-sm text-slate-600 dark:text-slate-300">
+                    <p class="font-semibold text-slate-800 dark:text-white text-base">Description & Impact :</p>
+                    <p>${project.description}</p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // Blog Articles Database Mock (Updated with a Cybersecurity Article entry #7)
+        const blogArticlesData = {
+            1: {
+                title: "Pourquoi et comment mettre à jour Microsoft Business Central de v18 vers v23 ?",
+                category: "Intégration ERP",
+                date: "Aujourd'hui",
+                content: "Les entreprises opérant sur l'ERP Microsoft Business Central 365 Cloud se retrouvent régulièrement confrontées aux vagues semestrielles d'upgrades de l'éditeur (Wave Releases). Cette transition apporte son lot d'optimisations logiques et de nouvelles normes en AL. Cependant, le danger majeur réside dans la non-régression des extensions customisées installées. Au travers d'un audit de code précis, d'une migration en sandbox, et du pilotage rigoureux d'utilisateurs clés en finance et supply chain, j'expose notre méthodologie robuste pour garantir un passage optimal sans interruption."
+            },
+            2: {
+                title: "Guide Pratique : Migration d'Oracle Database 11g vers 12c & 19c sans interruption",
+                category: "Administration Oracle/SQL",
+                date: "Hier",
+                content: "La migration d'un moteur de base de données de production critique (ex: secteur pétrolier ou bancaire) nécessite une planification millimétrée. Nous étudions ici les étapes indispensables : audit pré-migration des schémas d'objets invalides, optimisation et réécriture de requêtes PL/SQL d'envergure, configuration de sauvegardes à froid/chaud résilientes via l'outil RMAN, et bascule transparente en direct à l'aide de l'architecture physique Dataguard. Les risques de pertes transactionnelles tombent ainsi à zéro."
+            },
+            3: {
+                title: "Sécuriser l'accès ERP : Déploiement des stratégies PAM et DLP en milieu critique",
+                category: "Cybersécurité & PAM",
+                date: "Janvier 2026",
+                content: "L'ERP concentre l'ensemble de la valeur ajoutée d'une entreprise (fichiers clients, plans financiers, secrets de formules). Face aux cybermenaces, la simple protection par mot de passe du compte administrateur est devenue désuète. Découvrez l'implémentation de solutions de Data Loss Prevention (DLP) sur le réseau informatique interne d'un établissement financier, ainsi que l'interfaçage de solutions PAM (Privileged Access Management) pour tracer et auditer chaque action SQL exécutée."
+            },
+            4: {
+                title: "Mise en place réussie d'un WMS intégré sur Business Central",
+                category: "Intégration ERP",
+                date: "18 Mars 2026",
+                content: "L'optimisation logistique moderne dépend de la synchronisation instantanée du stock physique et du système informatique d'administration générale. L'intégration de douchette de lecture codes-barres couplée nativement à Business Central 365 évite les doubles saisies laborieuses et fiabilise les stocks de distribution de 6 filiales majeures. Retrouvez notre schéma complet de mise en place industrielle."
+            },
+            5: {
+                title: "Optimisation d'Oracle RAC & Haute Disponibilité avec Dataguard",
+                category: "Administration Oracle/SQL",
+                date: "12 Février 2026",
+                content: "Dans les environnements transactionnels de haute intensité, maintenir la disponibilité d'Oracle Database à hauteur of 99,99% est indispensable. Ce guide de terrain s'intéresse à l'architecture multi-nœuds en clustering d'Oracle RAC, l'interconnexion réseau de stockage et les scripts de bascule automatique pour garantir des opérations industrielles continues."
+            },
+            6: {
+                title: "La Transformation Digitale industrielle : Approches & Stratégie",
+                category: "Gouvernance & DSI",
+                date: "24 Janvier 2026",
+                content: "La réussite d'un outil d'organisation informatique (ERP) n'est technique qu'à hauteur de 20%. Le reste réside dans l'art de conduire le changement auprès de l'ensemble des collaborateurs d'une usine ou d'un siège social. Aligner les besoins d'exploitation de la supply chain et de la finance avec les objectifs de croissance de la direction générale est le rôle premier d'un DSI pragmatique."
+            },
+            7: {
+                title: "Audit de Sécurité ERP : Prévenir les failles internes et protéger la donnée",
+                category: "Cybersécurité & PAM",
+                date: "05 Avril 2026",
+                content: "La sécurité des systèmes d'information ne se limite plus aux seules menaces externes. Les failles internes, qu'elles soient accidentelles ou malveillantes, représentent un risque majeur pour l'intégrité des données financières et de production d'un ERP. Dans cet article, nous détaillons les processus de mise en place de politiques strictes de gestion des accès à privilèges (PAM) et l'architecture de solutions de Data Loss Prevention (DLP) pour surveiller, alerter et bloquer toute exfiltration de données sensibles issues de Microsoft Business Central ou d'Oracle EBS."
+            }
+        };
+
+        function openBlogArticle(id) {
+            const art = blogArticlesData[id];
+            if (!art) return;
+
+            const modal = document.getElementById('blog-modal');
+            const content = document.getElementById('blog-modal-content');
+
+            content.innerHTML = `
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                    ${art.category}
+                </span>
+                <div class="space-y-2 mt-2">
+                    <h4 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">${art.title}</h4>
+                    <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider"><i class="fa-solid fa-user-pen mr-1"></i> Par Hakim Athamnia | Publié récemment</p>
+                </div>
+                <div class="h-px bg-slate-200 dark:bg-slate-800"></div>
+                <div class="text-sm sm:text-base text-slate-700 dark:text-slate-300 space-y-4 leading-relaxed">
+                    <p class="first-letter:text-4xl first-letter:font-bold first-letter:text-brand-500 first-letter:float-left first-letter:mr-2">
+                        ${art.content}
+                    </p>
+                    <p class="pt-4 text-xs text-slate-400 italic">Ce contenu est rédigé à titre didactique de démonstration technique d'ingénierie logicielle pour le Portfolio de Hakim Athamnia.</p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeBlogModal() {
+            document.getElementById('blog-modal').classList.add('hidden');
+        }
+
+        // Category Filter Logic
+        function filterBlogCategory(cat) {
+            const cards = document.querySelectorAll('.category-card');
+            
+            // Highlight current clicked badge
+            const buttons = document.querySelectorAll('#blog-categories button');
+            buttons.forEach(btn => {
+                if (btn.id === `cat-btn-${cat}`) {
+                    btn.className = "px-5 py-3 rounded-xl font-semibold text-sm bg-brand-500 text-white shadow-md transition-all";
+                } else {
+                    btn.className = "px-5 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-darkCard/80 backdrop-blur border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-brand-500 transition-all";
+                }
+            });
+
+            cards.forEach(card => {
+                if (cat === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    const cardCat = card.getAttribute('data-category');
+                    if (cardCat === cat) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+            triggerToast(`Filtré par thématique : ${cat === 'all' ? 'Toutes' : cat}`);
+        }
+
+        // Database Constellation Canvas Background Animation (Now covering entire screen dynamically)
+        window.onload = function() {
+            const canvas = document.getElementById('global-network-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            // Resize handle
+            window.addEventListener('resize', () => {
+                if(canvas) {
+                    width = canvas.width = window.innerWidth;
+                    height = canvas.height = window.innerHeight;
+                }
+            });
+
+            // Particles (Increased count slightly to beautifully cover full viewport)
+            const count = 65;
+            const particles = [];
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 1.2,
+                    vy: (Math.random() - 0.5) * 1.2,
+                    radius: Math.random() * 2 + 1
+                });
+            }
+
+            // Loop
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw links (Data streams)
+                ctx.strokeStyle = 'rgba(34, 197, 94, 0.18)';
+                ctx.lineWidth = 0.8;
+                for (let i = 0; i < count; i++) {
+                    for (let j = i + 1; j < count; j++) {
+                        const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+                        if (dist < 140) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw points (Database nodes)
+                ctx.fillStyle = 'rgba(34, 197, 94, 0.7)';
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Move
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Bound checks
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            // Start loop on load
+            animate();
+            
+            // Apply localStorage theme configuration safely
+            const storedTheme = safeStorage.getItem('theme');
+            if (storedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = "fa-solid fa-moon text-lg text-indigo-600";
+            }
+        };
+    </script>
+</body>
+</html>
